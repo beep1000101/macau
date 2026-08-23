@@ -1,8 +1,11 @@
 from pathlib import Path
 
+import numpy as np
+
 from game.card_mapper import CardMapper
 from game.cards import Deck
 from game.hand import Hand
+from game.rules import legal_moves
 from game.settings import GameConfig, load_game_config
 
 
@@ -15,6 +18,7 @@ def main():
 
     # initialize discard
     discard_deck: Deck = deck.initialize_discard_deck()
+    discard_deck.add(deck.draw())
 
     # initialize players
     players: list[Hand] = [Hand() for _ in range(game_config.number_of_players)]
@@ -32,6 +36,15 @@ def main():
             CardMapper.map_card(card_index) for card_index in current_indexes
         ]
         print(current_hand)
+        print(CardMapper.map_card(discard_deck.top_card))
+        legal_moves_card_vector = legal_moves(
+            current_hand=player.show_hand, top_card=discard_deck.top_card
+        )
+        legal_moves_mapped = [
+            CardMapper.map_card(card_index)
+            for card_index in np.flatnonzero(legal_moves_card_vector)
+        ]
+        print(legal_moves_mapped)
 
 
 if __name__ == "__main__":

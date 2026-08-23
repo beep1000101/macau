@@ -6,10 +6,11 @@ def legal_moves(
     current_hand: NDArray[np.int8],
     top_card: int,
 ) -> NDArray[np.int8]:
-    card_matrix = np.zeros(52).reshape(4, -1)
-    valid_row, valid_column = divmod(top_card, 13)
-    card_matrix[valid_row, :] = 1
-    card_matrix[:, valid_column] = 1
+    """Return a vector marking cards matching the top card's rank or suit."""
+    card_matrix = np.zeros(52, dtype=np.int8).reshape(4, 13)
+    valid_rank, valid_suit = divmod(top_card, 13)
+    card_matrix[valid_rank, :] = 1
+    card_matrix[:, valid_suit] = 1
 
     valid_moves = current_hand * card_matrix.flatten()
 
