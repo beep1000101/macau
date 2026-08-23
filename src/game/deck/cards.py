@@ -1,12 +1,17 @@
 import random
+from typing import Final
+
+
+class DeckConfig:
+    NUMBER_OF_CARDS: Final[int] = 52
 
 
 class Deck:
     """Represent a standard deck of 52 cards."""
 
-    def __init__(self):
+    def __init__(self, cards: list):
         """Initialize the deck with cards numbered from 0 through 51."""
-        self.cards = list(range(52))
+        self.cards = random.shuffle(cards)
 
     def shuffle(self):
         """Shuffle the cards in the deck."""
@@ -16,6 +21,13 @@ class Deck:
         """Remove and return the top card from the deck."""
         return self.cards.pop()
 
+    def add(self, card: int):
+        self.cards.append(card)
+
     def reinitialize(self, cards: list[int]):
         """Replace the deck with the provided cards in shuffled order."""
         self.cards = random.shuffle(cards)
+
+    @staticmethod
+    def initialize_deck():
+        return Deck(cards=list(range(DeckConfig.NUMBER_OF_CARDS)))
