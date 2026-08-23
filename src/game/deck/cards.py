@@ -3,6 +3,8 @@ from typing import Final
 
 
 class DeckConfig:
+    """Configuration values for a deck."""
+
     NUMBER_OF_CARDS: Final[int] = 52
 
 
@@ -23,6 +25,7 @@ class Deck:
         return self.cards.pop()
 
     def add(self, card: int):
+        """Add a card to the deck."""
         self.cards.append(card)
 
     def reinitialize(self, cards: list[int]):
@@ -32,4 +35,5 @@ class Deck:
 
     @staticmethod
     def initialize_deck():
+        """Create and return a shuffled standard deck."""
         return Deck(cards=list(range(DeckConfig.NUMBER_OF_CARDS)))
