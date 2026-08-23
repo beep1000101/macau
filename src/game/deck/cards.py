@@ -6,6 +6,7 @@ class DeckConfig:
     """Configuration values for a deck."""
 
     NUMBER_OF_CARDS: Final[int] = 52
+    EMPTY_DECK: Final[list] = []
 
 
 class Deck:
@@ -38,10 +39,17 @@ class Deck:
         """Create and return a shuffled standard deck."""
         return Deck(cards=list(range(DeckConfig.NUMBER_OF_CARDS)))
 
+    @staticmethod
+    def initialize_discard_deck() -> Deck:
+        """Create and return an empty discard deck."""
+        return Deck(cards=DeckConfig.EMPTY_DECK)
+
     @property
     def top_card(self):
+        """Return top card."""
         return self.cards[-1]
 
     @property
     def number_of_cards(self):
+        """Return number of cards in the deck."""
         return len(self.cards)
