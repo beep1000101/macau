@@ -10,7 +10,18 @@ class IdiotBrain:
     DRAW_ACTION = 52
 
     def select_move(self, legal_moves: NDArray[np.int8]) -> int:
-        """Return a random legal card index or the draw action."""
+        """Return a random legal card index or the draw action.
+
+        Parameters
+        ----------
+        legal_moves : NDArray[np.int8]
+            One-dimensional mask of legal card actions.
+
+        Returns
+        -------
+        int
+            A randomly selected legal card index or ``DRAW_ACTION``.
+        """
         possible_moves = np.flatnonzero(legal_moves).tolist()
         possible_moves.append(self.DRAW_ACTION)
         return random.choice(possible_moves)
