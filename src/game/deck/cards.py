@@ -11,11 +11,12 @@ class Deck:
 
     def __init__(self, cards: list):
         """Initialize the deck with cards numbered from 0 through 51."""
-        self.cards = random.shuffle(cards)
+        self.cards = cards
+        random.shuffle(self.cards)
 
     def shuffle(self):
         """Shuffle the cards in the deck."""
-        self.cards = random.shuffle(self.cards)
+        random.shuffle(self.cards)
 
     def draw(self):
         """Remove and return the top card from the deck."""
@@ -26,7 +27,8 @@ class Deck:
 
     def reinitialize(self, cards: list[int]):
         """Replace the deck with the provided cards in shuffled order."""
-        self.cards = random.shuffle(cards)
+        self.cards = cards
+        random.shuffle(self.cards)
 
     @staticmethod
     def initialize_deck():
