@@ -6,7 +6,7 @@ from game.settings import GameConfig
 
 
 @dataclass
-class Round:
+class MacauRound:
     """Represent the state of one game round.
 
     Parameters
