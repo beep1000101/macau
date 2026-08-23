@@ -1,6 +1,8 @@
 import numpy as np
 from numpy.typing import NDArray
 
+__all__ = ["Hand"]
+
 
 class Hand:
     """Represent a player's cards as a 52-element presence vector."""

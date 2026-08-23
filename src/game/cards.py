@@ -1,8 +1,10 @@
 import random
 from typing import Final
 
+__all__ = ["Deck"]
 
-class DeckConfig:
+
+class _DeckConfig:
     """Configuration values for a deck."""
 
     NUMBER_OF_CARDS: Final[int] = 52
@@ -36,7 +38,7 @@ class Deck:
     @staticmethod
     def initialize_deck() -> Deck:
         """Create and return a shuffled standard deck."""
-        return Deck(cards=list(range(DeckConfig.NUMBER_OF_CARDS)))
+        return Deck(cards=list(range(_DeckConfig.NUMBER_OF_CARDS)))
 
     @staticmethod
     def initialize_discard_deck() -> Deck:
