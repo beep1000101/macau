@@ -55,27 +55,30 @@ class MacauRound:
             for player in self.players:
                 player.hand.add_card(self.draw_deck.draw())
 
-    def play(self):
+    def play(self) -> int:
         while True:
-            self.play_turn()
+            player_index, has_won = self.play_turn()
+            if has_won:
+                break
+        return player_index
 
-    def play_turn(self):
-        for player in self.players:
+    def play_turn(self) -> tuple[int, bool]:
+        for index, player in enumerate(self.players):
             # current_indexes = player.hand.card_indices()
             legal_moves_card_vector = legal_moves(
                 current_hand=player.hand.show_hand,
                 top_card=self.discard_deck.top_card,
             )
-            legal_move: int = self.player.brain.select_move(
+            legal_move: int = player.brain.select_move(
                 legal_moves=legal_moves_card_vector
             )
             if legal_move != DRAW_ACTION:
-                self.discard_deck.add(
-                    card=self.player.hand.pop_card(card_index=legal_move)
-                )
+                self.discard_deck.add(card=player.hand.pop_card(card_index=legal_move))
             else:
-                self.player.hand.add_card(card_index=self.draw_deck.draw())
+                player.hand.add_card(card_index=self.draw_deck.draw())
                 if self.draw_deck.number_of_cards == 0:
                     ...
             if player.hand.number_of_cards == 0:
                 print("player has won the game!")
+                return index, True
+        return index, False
