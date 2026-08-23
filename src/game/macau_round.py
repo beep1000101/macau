@@ -1,7 +1,9 @@
 from dataclasses import dataclass, field
 
+from agents.base import DRAW_ACTION
 from game.cards import Deck
 from game.player import Player
+from game.rules import legal_moves
 from game.settings import GameConfig
 
 
@@ -43,5 +45,37 @@ class MacauRound:
     current_player: int = 0
 
     def __post_init__(self) -> None:
-        """Move the first card from the draw deck to the discard deck."""
+        """Deal initial cards and move the first card to the discard deck."""
+        self._deal_initial_cards()
         self.discard_deck.add(self.draw_deck.draw())
+
+    def _deal_initial_cards(self) -> None:
+        """Deal the configured number of cards to each player."""
+        for _ in range(self.game_config.initial_cards):
+            for player in self.players:
+                player.hand.add_card(self.draw_deck.draw())
+
+    def play(self):
+        while True:
+            self.play_turn()
+
+    def play_turn(self):
+        for player in self.players:
+            # current_indexes = player.hand.card_indices()
+            legal_moves_card_vector = legal_moves(
+                current_hand=player.hand.show_hand,
+                top_card=self.discard_deck.top_card,
+            )
+            legal_move: int = self.player.brain.select_move(
+                legal_moves=legal_moves_card_vector
+            )
+            if legal_move != DRAW_ACTION:
+                self.discard_deck.add(
+                    card=self.player.hand.pop_card(card_index=legal_move)
+                )
+            else:
+                self.player.hand.add_card(card_index=self.draw_deck.draw())
+                if self.draw_deck.number_of_cards == 0:
+                    ...
+            if player.hand.number_of_cards == 0:
+                print("player has won the game!")
