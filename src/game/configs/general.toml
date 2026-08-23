@@ -1,2 +1,3 @@
 [game]
 number_of_players = 4
+initial_cards = 5
