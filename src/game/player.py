@@ -16,5 +16,6 @@ class Player:
         Decision-making implementation used by the player.
     """
 
+    player_number: int
     hand: Hand
     brain: Brain
