@@ -12,11 +12,33 @@ class Hand:
         self.cards: NDArray[np.int_] = np.zeros(52, dtype=np.int8)
 
     def add_card(self, card_index: int) -> None:
-        """Add a card to the hand."""
+        """Add a card to the hand.
+
+        Parameters
+        ----------
+        card_index : int
+            Index of the card to add.
+        """
         self.cards[card_index] = 1
 
     def pop_card(self, card_index: int) -> int:
-        """Remove and return a card from the hand."""
+        """Remove and return a card from the hand.
+
+        Parameters
+        ----------
+        card_index : int
+            Index of the card to remove.
+
+        Returns
+        -------
+        int
+            Index of the removed card.
+
+        Raises
+        ------
+        ValueError
+            If the card is not in the hand.
+        """
         if not self.cards[card_index]:
             raise ValueError(f"Card {card_index} is not in the hand.")
 
@@ -24,11 +46,28 @@ class Hand:
         return card_index
 
     def has_card(self, card_index: int) -> bool:
-        """Return whether the hand contains the specified card."""
+        """Return whether the hand contains a specified card.
+
+        Parameters
+        ----------
+        card_index : int
+            Index of the card to check.
+
+        Returns
+        -------
+        bool
+            Whether the card is in the hand.
+        """
         return bool(self.cards[card_index])
 
     def card_indices(self) -> list[int]:
-        """Return the card indices currently held."""
+        """Return the card indices currently held.
+
+        Returns
+        -------
+        list[int]
+            Indices of cards present in the hand.
+        """
         return np.flatnonzero(self.cards).tolist()
 
     @property
@@ -38,5 +77,11 @@ class Hand:
 
     @property
     def show_hand(self) -> NDArray[np.int_]:
-        """Return the hand's card-presence vector."""
+        """Return the hand's card-presence vector.
+
+        Returns
+        -------
+        NDArray[np.int_]
+            A 52-element vector with one for each held card.
+        """
         return self.cards
