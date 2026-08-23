@@ -37,3 +37,7 @@ class Deck:
     def initialize_deck():
         """Create and return a shuffled standard deck."""
         return Deck(cards=list(range(DeckConfig.NUMBER_OF_CARDS)))
+
+    @property
+    def top_card(self):
+        return self.cards[-1]
