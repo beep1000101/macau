@@ -32,7 +32,20 @@ def legal_moves(
     current_hand: NDArray[np.int8],
     top_card: int,
 ) -> NDArray[np.int8]:
-    """Return a vector marking cards matching the top card's rank or suit."""
+    """Return a vector marking cards matching the top card's rank or suit.
+
+    Parameters
+    ----------
+    current_hand : NDArray[np.int8]
+        Four-by-thirteen card-presence vector flattened in suit-major order.
+    top_card : int
+        Index of the card on top of the discard pile.
+
+    Returns
+    -------
+    NDArray[np.int8]
+        Card-presence vector containing only legal moves.
+    """
     card_matrix = np.zeros(52, dtype=np.int8).reshape(4, 13)
     valid_suit, valid_rank = divmod(top_card, 13)
     card_matrix[valid_suit, :] = 1
