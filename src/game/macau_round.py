@@ -63,22 +63,20 @@ class MacauRound:
         return player_index
 
     def play_turn(self) -> tuple[int, bool]:
-        for index, player in enumerate(self.players):
-            # current_indexes = player.hand.card_indices()
-            legal_moves_card_vector = legal_moves(
-                current_hand=player.hand.show_hand,
-                top_card=self.discard_deck.top_card,
-            )
-            legal_move: int = player.brain.select_move(
-                legal_moves=legal_moves_card_vector
-            )
-            if legal_move != DRAW_ACTION:
-                self.discard_deck.add(card=player.hand.pop_card(card_index=legal_move))
-            else:
-                player.hand.add_card(card_index=self.draw_deck.draw())
-                if self.draw_deck.number_of_cards == 0:
-                    ...
-            if player.hand.number_of_cards == 0:
-                print("player has won the game!")
-                return index, True
-        return index, False
+        player = self.players[self.current_player]
+
+        legal_moves_card_vector = legal_moves(
+            current_hand=player.hand.show_hand,
+            top_card=self.discard_deck.top_card,
+        )
+        action = player.brain.select_move(legal_moves_card_vector)
+
+        if action == DRAW_ACTION:
+            player.hand.add_card(self.draw_deck.draw())
+        else:
+            self.discard_deck.add(player.hand.pop_card(action))
+
+        player_index = self.current_player
+        self.current_player = (self.current_player + 1) % len(self.players)
+
+        return player_index, player.hand.number_of_cards == 0
