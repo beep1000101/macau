@@ -14,24 +14,53 @@ class Deck:
     """Represent a standard deck of 52 cards."""
 
     def __init__(self, cards: list) -> None:
-        """Initialize the deck with cards numbered from 0 through 51."""
+        """Initialize the deck with and shuffle the provided cards.
+
+        Parameters
+        ----------
+        cards : list[int]
+            Card indices to place in the deck.
+        """
         self.cards = cards
         random.shuffle(self.cards)
 
     def shuffle(self) -> None:
-        """Shuffle the cards in the deck."""
+        """Shuffle the cards in place."""
         random.shuffle(self.cards)
 
     def draw(self) -> int:
-        """Remove and return the top card from the deck."""
+        """Remove and return the top card from the deck.
+
+        Returns
+        -------
+        int
+            The card index removed from the deck.
+
+        Raises
+        ------
+        IndexError
+            If the deck is empty.
+        """
         return self.cards.pop()
 
     def add(self, card: int) -> None:
-        """Add a card to the deck."""
+        """Add a card to the top of the deck.
+
+        Parameters
+        ----------
+        card : int
+            Card index to add.
+        """
         self.cards.append(card)
 
     def reinitialize(self, cards: list[int]) -> None:
-        """Replace the deck with the provided cards in shuffled order."""
+        """Replace the deck with the provided cards and shuffle them.
+
+        Parameters
+        ----------
+        cards : list[int]
+            Card indices to place in the deck.
+        """
         self.cards = cards
         random.shuffle(self.cards)
 
@@ -47,10 +76,21 @@ class Deck:
 
     @property
     def top_card(self) -> int:
-        """Return top card."""
+        """Return the card currently on top of the deck.
+
+        Returns
+        -------
+        int
+            Top card index.
+
+        Raises
+        ------
+        IndexError
+            If the deck is empty.
+        """
         return self.cards[-1]
 
     @property
     def number_of_cards(self) -> int:
-        """Return number of cards in the deck."""
+        """Return the number of cards in the deck."""
         return len(self.cards)
