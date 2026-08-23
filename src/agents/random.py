@@ -7,8 +7,6 @@ from numpy.typing import NDArray
 class IdiotBrain:
     """Choose randomly from legal cards or the draw action."""
 
-    DRAW_ACTION = 52
-
     def select_move(self, legal_moves: NDArray[np.int8]) -> int:
         """Return a random legal card index or the draw action.
 

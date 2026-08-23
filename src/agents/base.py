@@ -3,6 +3,8 @@ from typing import Protocol
 import numpy as np
 from numpy.typing import NDArray
 
+DRAW_ACTION = 52
+
 
 class Brain(Protocol):
     """Protocol implemented by agents that choose game actions."""
