@@ -55,6 +55,22 @@ class MacauRound:
             for player in self.players:
                 player.hand.add_card(self.draw_deck.draw())
 
+    def _reshuffle_discard_deck(self) -> None:
+        """Move old discard cards into the draw deck and shuffle them."""
+        if self.discard_deck.number_of_cards <= 1:
+            raise RuntimeError("Cannot draw: no cards are available to recycle.")
+
+        top_card = self.discard_deck.top_card
+        recyclable_cards = self.discard_deck.cards[:-1]
+        self.draw_deck.reinitialize(recyclable_cards)
+        self.discard_deck.reinitialize([top_card])
+
+    def _draw_card(self) -> int:
+        """Draw a card, recycling the discard deck when necessary."""
+        if self.draw_deck.number_of_cards == 0:
+            self._reshuffle_discard_deck()
+        return self.draw_deck.draw()
+
     def play(self) -> int:
         while True:
             player_index, has_won = self.play_turn()
@@ -72,7 +88,7 @@ class MacauRound:
         action = player.brain.select_move(legal_moves_card_vector)
 
         if action == DRAW_ACTION:
-            player.hand.add_card(self.draw_deck.draw())
+            player.hand.add_card(self._draw_card())
         else:
             self.discard_deck.add(player.hand.pop_card(action))
 
