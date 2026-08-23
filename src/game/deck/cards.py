@@ -41,3 +41,7 @@ class Deck:
     @property
     def top_card(self):
         return self.cards[-1]
+
+    @property
+    def number_of_cards(self):
+        return len(self.cards)
