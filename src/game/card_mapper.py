@@ -73,10 +73,32 @@ class CardMapper:
 
     @classmethod
     def map_card(cls, card_index: int) -> str:
-        """Return the card name for a deck index."""
+        """Return the card name for a deck index.
+
+        Parameters
+        ----------
+        card_index : int
+            Zero-based index of the card.
+
+        Returns
+        -------
+        str
+            Human-readable card name.
+        """
         return cls.MAPPING[card_index]
 
     @classmethod
     def map_name(cls, card_name: str) -> int:
-        """Return the deck index for a card name."""
+        """Return the deck index for a card name.
+
+        Parameters
+        ----------
+        card_name : str
+            Human-readable card name.
+
+        Returns
+        -------
+        int
+            Zero-based card index.
+        """
         return cls.REVERSE_MAPPING[card_name]
