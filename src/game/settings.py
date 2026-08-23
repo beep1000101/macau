@@ -9,14 +9,40 @@ __all__ = ["GameConfig", "load_game_config"]
 
 @dataclass(frozen=True, slots=True)
 class GameConfig:
-    """Game settings loaded from the TOML configuration."""
+    """Game settings loaded from the TOML configuration.
+
+    Attributes
+    ----------
+    number_of_players : int
+        Number of players participating in a game.
+    initial_cards : int
+        Number of cards dealt to each player at the start.
+    """
 
     number_of_players: int
     initial_cards: int
 
 
 def load_game_config(path: str | Path) -> GameConfig:
-    """Read and validate game settings from a TOML file."""
+    """Read and validate game settings from a TOML file.
+
+    Parameters
+    ----------
+    path : str or pathlib.Path
+        Path to the TOML configuration file.
+
+    Returns
+    -------
+    GameConfig
+        Validated game settings.
+
+    Raises
+    ------
+    TypeError
+        If the game table or one of its values has an invalid type.
+    ValueError
+        If a numeric setting is less than one.
+    """
     document = load_toml(path)
     game_section: Any = document.get("game")
 
